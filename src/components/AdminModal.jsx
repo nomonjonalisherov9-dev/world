@@ -23,6 +23,7 @@ export default function AdminModal({ open, onClose }) {
     sliderConfig,
     setSliderConfig,
     islands,
+    specialRegions,
     allSpecies,
     customIslands,
     addCustomIsland,
@@ -562,6 +563,54 @@ export default function AdminModal({ open, onClose }) {
               {activeTab === 'content' && (
                 <div className="space-y-6">
                   <div className="space-y-3">
+                    <div className="text-xs font-mono uppercase" style={{ color: 'var(--accent-geo)' }}>
+                      {t.special.adminSpecialLabel}
+                    </div>
+                    <div className="space-y-2.5">
+                      {specialRegions.map((reg) => {
+                        const ov = islandOverrides[reg.id] || {};
+                        return (
+                          <div
+                            key={reg.id}
+                            className="p-3.5 rounded-lg border space-y-2"
+                            style={{ backgroundColor: 'var(--bg-deep)', borderColor: 'var(--border-subtle)' }}
+                          >
+                            <div className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {tr(reg.name)}
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <input
+                                type="url"
+                                value={ov.videoUrl ?? reg.videoUrl ?? ''}
+                                onChange={(e) => updateIslandMedia(reg.id, { videoUrl: e.target.value })}
+                                placeholder={t.admin.videoUrl}
+                                className="px-3 py-1.5 rounded border text-xs"
+                                style={{
+                                  backgroundColor: 'var(--bg-surface)',
+                                  borderColor: 'var(--border-subtle)',
+                                  color: 'var(--text-primary)'
+                                }}
+                              />
+                              <input
+                                type="url"
+                                value={ov.coverImage ?? reg.coverImage ?? ''}
+                                onChange={(e) => updateIslandMedia(reg.id, { coverImage: e.target.value })}
+                                placeholder={t.admin.coverUrl}
+                                className="px-3 py-1.5 rounded border text-xs"
+                                style={{
+                                  backgroundColor: 'var(--bg-surface)',
+                                  borderColor: 'var(--border-subtle)',
+                                  color: 'var(--text-primary)'
+                                }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
                     <div className="text-xs font-mono uppercase" style={{ color: 'var(--text-muted)' }}>
                       {t.admin.editMedia}
                     </div>
@@ -734,7 +783,7 @@ export default function AdminModal({ open, onClose }) {
                 <div className="space-y-5">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
-                      { label: t.admin.totalIslands, value: islands.length },
+                      { label: t.admin.totalIslands, value: `${islands.length} + ${specialRegions.length}` },
                       { label: t.admin.totalSpecies, value: allSpecies.length },
                       { label: t.admin.completedQuizzes, value: completedCount },
                       { label: t.admin.storageUsed, value: `${storageKb} KB` }

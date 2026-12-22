@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Sun, Moon, Menu, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Search, Sun, Moon, Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export default function Header({ currentPath, navigate, onOpenSearch }) {
-  const { lang, setLang, theme, toggleTheme, t } = useApp();
+  const { lang, setLang, theme, toggleTheme, specialRegions, t, tr } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [specialMenuOpen, setSpecialMenuOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -12,9 +14,19 @@ export default function Header({ currentPath, navigate, onOpenSearch }) {
         e.preventDefault();
         onOpenSearch();
       }
+      if (e.key === 'Escape') setSpecialMenuOpen(false);
+    };
+    const onClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setSpecialMenuOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onClickOutside);
+    };
   }, [onOpenSearch]);
 
   const navItems = [
@@ -28,6 +40,8 @@ export default function Header({ currentPath, navigate, onOpenSearch }) {
     if (path === '/') return currentPath === '/' || currentPath === '';
     return currentPath.startsWith(path);
   };
+
+  const isSpecialActive = currentPath.startsWith('/special');
 
   return (
     <header
@@ -50,7 +64,69 @@ export default function Header({ currentPath, navigate, onOpenSearch }) {
         </button>
 
         <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => {
+          {navItems.slice(0, 2).map((item) => {
+            const active = isActive(item.path);
+            return (
+              <button
+                key={item.path}
+                type="button"
+                onClick={() => navigate(item.path)}
+                className="px-3.5 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)'
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setSpecialMenuOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer"
+              style={{
+                backgroundColor: isSpecialActive || specialMenuOpen ? 'var(--bg-elevated)' : 'transparent',
+                color: isSpecialActive ? 'var(--accent-geo)' : 'var(--text-secondary)'
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--accent-geo)' }} />
+              <span>{t.nav.special}</span>
+              <ChevronDown className="w-3.5 h-3.5" />
+            </button>
+            {specialMenuOpen && (
+              <div
+                className="absolute left-0 top-11 w-64 rounded-xl border p-1.5 shadow-xl space-y-1"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
+              >
+                {specialRegions.map((reg) => (
+                  <button
+                    key={reg.id}
+                    type="button"
+                    onClick={() => {
+                      navigate(`/special/${reg.id}`);
+                      setSpecialMenuOpen(false);
+                    }}
+                    className="w-full text-left px-3 py-2.5 rounded-lg cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: currentPath === `/special/${reg.id}` ? 'var(--bg-elevated)' : 'transparent'
+                    }}
+                  >
+                    <div className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                      {tr(reg.name)}
+                    </div>
+                    <div className="text-[11px] font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                      {reg.id === 'bermuda-triangle' ? t.special.oceanBadge : t.special.basinBadge}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {navItems.slice(2).map((item) => {
             const active = isActive(item.path);
             return (
               <button
@@ -167,6 +243,28 @@ export default function Header({ currentPath, navigate, onOpenSearch }) {
                 </button>
               );
             })}
+            <div className="pt-2 mt-1 border-t space-y-1" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="px-3 text-[11px] font-mono uppercase" style={{ color: 'var(--accent-geo)' }}>
+                {t.nav.special}
+              </div>
+              {specialRegions.map((reg) => (
+                <button
+                  key={reg.id}
+                  type="button"
+                  onClick={() => {
+                    navigate(`/special/${reg.id}`);
+                    setMobileOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-md text-sm font-medium cursor-pointer"
+                  style={{
+                    backgroundColor: currentPath === `/special/${reg.id}` ? 'var(--bg-elevated)' : 'transparent',
+                    color: 'var(--text-primary)'
+                  }}
+                >
+                  {tr(reg.name)}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="flex items-center gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
             {['uz', 'en', 'ru'].map((code) => (

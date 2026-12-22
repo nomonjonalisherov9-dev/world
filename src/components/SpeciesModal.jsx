@@ -140,12 +140,12 @@ export default function SpeciesModal({ species, onClose, navigate }) {
                 type="button"
                 onClick={() => {
                   onClose();
-                  navigate(`/island/${species.islandId}`);
+                  navigate(species.routePath || `/island/${species.islandId}`);
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"
                 style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-ink)' }}
               >
-                <span>{t.actions.viewIsland}</span>
+                <span>{species.regionType === 'special' ? t.special.open3DScene : t.actions.viewIsland}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

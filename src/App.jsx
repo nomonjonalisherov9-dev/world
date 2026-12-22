@@ -10,6 +10,7 @@ import Toast from './components/Toast';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import IslandDetailPage from './pages/IslandDetailPage';
+import SpecialRegionPage from './pages/SpecialRegionPage';
 import WildlifePage from './pages/WildlifePage';
 import ComparePage from './pages/ComparePage';
 
@@ -41,6 +42,17 @@ function PangeaShell() {
   }, []);
 
   const renderPage = () => {
+    if (route.startsWith('/special/')) {
+      const regionId = route.replace('/special/', '').split('?')[0];
+      return (
+        <SpecialRegionPage
+          key={regionId}
+          regionId={regionId}
+          navigate={navigate}
+          onSelectSpecies={setActiveSpecies}
+        />
+      );
+    }
     if (route.startsWith('/island/')) {
       const islandId = route.replace('/island/', '').split('?')[0];
       return (

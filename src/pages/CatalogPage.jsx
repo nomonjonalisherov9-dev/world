@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Search, CheckCircle2, ArrowRight, Scale } from 'lucide-react';
+import { Search, CheckCircle2, ArrowRight, Scale, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import SmartImage from '../components/SmartImage';
 
 export default function CatalogPage({ navigate }) {
-  const { islands, quizResults, addToCompare, t, tr } = useApp();
+  const { islands, specialRegions, quizResults, addToCompare, t, tr } = useApp();
   const [query, setQuery] = useState('');
   const [ocean, setOcean] = useState('all');
   const [biome, setBiome] = useState('all');
@@ -45,6 +45,39 @@ export default function CatalogPage({ navigate }) {
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t.sections.featuredSubtitle}
         </p>
+      </div>
+
+      <div
+        className="p-4 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-4"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
+      >
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase" style={{ color: 'var(--accent-geo)' }}>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{t.special.catalogBannerTitle}</span>
+          </div>
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {t.special.catalogBannerDesc}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2 shrink-0">
+          {specialRegions.map((reg) => (
+            <button
+              key={reg.id}
+              type="button"
+              onClick={() => navigate(`/special/${reg.id}`)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-deep)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)'
+              }}
+            >
+              <span>{tr(reg.name)}</span>
+              <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--accent-primary)' }} />
+            </button>
+          ))}
+        </div>
       </div>
 
       <div

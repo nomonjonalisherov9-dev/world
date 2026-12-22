@@ -5,7 +5,7 @@ import SmartImage from '../components/SmartImage';
 import { getIucnStyle } from '../components/SpeciesModal';
 
 export default function WildlifePage({ onSelectSpecies }) {
-  const { islands, allSpecies, t, tr } = useApp();
+  const { islands, specialRegions, allSpecies, t, tr } = useApp();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [islandId, setIslandId] = useState('all');
@@ -83,6 +83,9 @@ export default function WildlifePage({ onSelectSpecies }) {
             style={{ backgroundColor: 'var(--bg-deep)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           >
             <option value="all">{t.filters.island}: {t.filters.all}</option>
+            {specialRegions.map((reg) => (
+              <option key={reg.id} value={reg.id}>{tr(reg.name)}</option>
+            ))}
             {islands.map((isl) => (
               <option key={isl.id} value={isl.id}>{tr(isl.name)}</option>
             ))}

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { BASE_ISLANDS, collectAllSpecies } from '../data/islands';
+import { BASE_SPECIAL_REGIONS, collectSpecialSpecies } from '../data/special';
 import { DEFAULT_SLIDER_CONFIG, DEFAULT_THEME_TOKENS } from '../data/palettes';
 import { TRANSLATIONS, pickText } from '../data/translations';
 import { STORAGE_KEYS, readStorage, writeStorage, clearPangeaStorage } from '../utils/storage';
@@ -111,7 +112,22 @@ export function AppProvider({ children }) {
     return [...mergedBase, ...customIslands];
   }, [islandOverrides, customIslands]);
 
-  const allSpecies = useMemo(() => collectAllSpecies(islands), [islands]);
+  const specialRegions = useMemo(() => {
+    return BASE_SPECIAL_REGIONS.map((reg) => {
+      const ov = islandOverrides[reg.id];
+      if (!ov) return reg;
+      return {
+        ...reg,
+        videoUrl: ov.videoUrl ?? reg.videoUrl,
+        coverImage: ov.coverImage ?? reg.coverImage
+      };
+    });
+  }, [islandOverrides]);
+
+  const allSpecies = useMemo(
+    () => [...collectAllSpecies(islands), ...collectSpecialSpecies(specialRegions)],
+    [islands, specialRegions]
+  );
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.uz;
 
@@ -214,6 +230,7 @@ export function AppProvider({ children }) {
     activeSlideIndex,
     setActiveSlideIndex,
     islands,
+    specialRegions,
     allSpecies,
     customIslands,
     addCustomIsland,

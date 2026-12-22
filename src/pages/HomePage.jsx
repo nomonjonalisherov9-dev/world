@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
-import { ArrowRight, Compass, Leaf, CheckCircle2, Sparkles, X, MapPin } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Compass, Leaf, CheckCircle2, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { SPECIAL_REGIONS } from '../data/special';
 import GlobeView from '../components/GlobeView';
 import SmartImage from '../components/SmartImage';
 import { getIucnStyle } from '../components/SpeciesModal';
 
 export default function HomePage({ navigate, onSelectSpecies }) {
-  const { islands, allSpecies, quizResults, t, tr } = useApp();
-  const [selectedSpecial, setSelectedSpecial] = useState(null);
+  const { islands, specialRegions, allSpecies, quizResults, t, tr } = useApp();
 
   const rareSpecies = allSpecies
     .filter((sp) => ['CR', 'EN', 'VU'].includes(sp.iucn))
@@ -61,7 +59,7 @@ export default function HomePage({ navigate, onSelectSpecies }) {
 
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[
-              { value: `${islands.length} / 52`, label: t.hero.stats.islands },
+              { value: `${islands.length + specialRegions.length} / 52`, label: t.hero.stats.islands },
               { value: `${allSpecies.length}+`, label: t.hero.stats.species },
               { value: '8', label: t.hero.stats.biomes },
               { value: '3', label: t.hero.stats.languages }
@@ -84,6 +82,82 @@ export default function HomePage({ navigate, onSelectSpecies }) {
 
         <div className="lg:col-span-7">
           <GlobeView navigate={navigate} />
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <div className="space-y-1">
+          <h2 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+            {t.sections.megaRegions}
+          </h2>
+          <p className="text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
+            {t.special.catalogBannerDesc}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {specialRegions.map((region) => {
+            const isBermuda = region.id === 'bermuda-triangle';
+            const learned = (quizResults[region.id] || 0) >= 60;
+            return (
+              <article
+                key={region.id}
+                onClick={() => navigate(`/special/${region.id}`)}
+                className="rounded-xl border overflow-hidden cursor-pointer surface-transition grid grid-cols-1 sm:grid-cols-12"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
+              >
+                <div className="relative sm:col-span-5 h-48 sm:h-auto">
+                  <SmartImage src={region.coverImage} alt={tr(region.name)} variant={region.biome} />
+                  <span
+                    className="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-mono uppercase"
+                    style={{ backgroundColor: 'rgba(6, 20, 27, 0.86)', color: 'var(--accent-geo)' }}
+                  >
+                    3D VIP
+                  </span>
+                  {learned && (
+                    <span
+                      className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono"
+                      style={{ backgroundColor: 'var(--bio-soft)', color: 'var(--accent-bio)' }}
+                    >
+                      <CheckCircle2 className="w-3 h-3" />
+                      {t.filters.learned}
+                    </span>
+                  )}
+                </div>
+                <div className="sm:col-span-7 p-5 flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono"
+                        style={{ backgroundColor: 'var(--geo-soft)', color: 'var(--accent-geo)' }}
+                      >
+                        <Sparkles className="w-3 h-3" />
+                        {isBermuda ? t.special.oceanBadge : t.special.basinBadge}
+                      </span>
+                      <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                        {region.species?.length || 0} {t.nav.wildlife.toLowerCase()}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      {tr(region.name)}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {tr(region.shortDesc)}
+                    </p>
+                  </div>
+                  <div className="pt-2">
+                    <span
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold"
+                      style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-ink)' }}
+                    >
+                      <span>{t.special.open3DScene}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -181,56 +255,6 @@ export default function HomePage({ navigate, onSelectSpecies }) {
       </section>
 
       <section className="space-y-6">
-        <div className="space-y-1">
-          <h2 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            {t.sections.megaRegions}
-          </h2>
-          <p className="text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            {t.sections.megaSubtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {SPECIAL_REGIONS.map((region) => (
-            <div
-              key={region.id}
-              onClick={() => setSelectedSpecial(region)}
-              className="rounded-xl border overflow-hidden cursor-pointer surface-transition grid grid-cols-1 sm:grid-cols-12"
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-            >
-              <div className="sm:col-span-5 h-44 sm:h-auto">
-                <SmartImage src="" alt={tr(region.name)} variant={region.biome} />
-              </div>
-              <div className="sm:col-span-7 p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-mono"
-                    style={{ backgroundColor: 'var(--geo-soft)', color: 'var(--accent-geo)' }}
-                  >
-                    <Sparkles className="w-3 h-3" />
-                    {t.sections.stage2Badge}
-                  </span>
-                  <h3 className="text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    {tr(region.name)}
-                  </h3>
-                  <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                    {tr(region.regionLabel)} · {region.areaKm2.toLocaleString()} km²
-                  </p>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    {tr(region.shortDesc)}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--accent-primary)' }}>
-                  <span>{t.actions.learnMore}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
@@ -288,64 +312,6 @@ export default function HomePage({ navigate, onSelectSpecies }) {
           })}
         </div>
       </section>
-
-      {selectedSpecial && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
-          onClick={() => setSelectedSpecial(null)}
-        >
-          <div
-            className="w-full max-w-xl rounded-xl border overflow-hidden"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative h-44">
-              <SmartImage src="" alt={tr(selectedSpecial.name)} variant={selectedSpecial.biome} />
-              <button
-                type="button"
-                onClick={() => setSelectedSpecial(null)}
-                className="absolute top-3 right-3 p-2 rounded-lg border cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              <span
-                className="inline-block px-2.5 py-1 rounded text-xs font-mono"
-                style={{ backgroundColor: 'var(--geo-soft)', color: 'var(--accent-geo)' }}
-              >
-                {t.sections.stage2Badge}
-              </span>
-              <div>
-                <h3 className="text-2xl font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  {tr(selectedSpecial.name)}
-                </h3>
-                <p className="text-xs font-mono mt-1 flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>
-                    {tr(selectedSpecial.regionLabel)} · {selectedSpecial.coordinates.lat}°, {selectedSpecial.coordinates.lng}°
-                  </span>
-                </p>
-              </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {tr(selectedSpecial.shortDesc)}
-              </p>
-              <div className="space-y-2">
-                {selectedSpecial.scientificFacts.map((f, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3 rounded-lg border text-sm"
-                    style={{ backgroundColor: 'var(--bg-deep)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
-                  >
-                    {tr(f)}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

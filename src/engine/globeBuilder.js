@@ -120,7 +120,7 @@ function createProceduralEarthTexture(isLight) {
   return texture;
 }
 
-export function createGlobeScene({ container, islands, isLight, onMarkersUpdate }) {
+export function createGlobeScene({ container, islands, specialRegions = [], isLight, onMarkersUpdate }) {
   const scene = new THREE.Scene();
 
   const width = container.clientWidth || 560;
@@ -207,14 +207,18 @@ export function createGlobeScene({ container, islands, isLight, onMarkersUpdate 
   const ringGeo = new THREE.RingGeometry(0.036, 0.052, 20);
 
   let currentIslands = islands;
+  let currentSpecials = specialRegions;
   let pinMaterials = [];
+  let specialExtraGeos = [];
 
-  const rebuildPins = (list) => {
+  const rebuildPins = (list, specials) => {
     while (pinGroup.children.length > 0) {
       pinGroup.remove(pinGroup.children[0]);
     }
     pinMaterials.forEach((m) => m.dispose());
     pinMaterials = [];
+    specialExtraGeos.forEach((g) => g.dispose());
+    specialExtraGeos = [];
     pinMeshes.length = 0;
 
     list.forEach((isl) => {
@@ -238,11 +242,50 @@ export function createGlobeScene({ container, islands, isLight, onMarkersUpdate 
       ring.lookAt(pos.clone().multiplyScalar(2));
       pinGroup.add(ring);
 
-      pinMeshes.push({ id: isl.id, worldPos: pos, island: isl });
+      pinMeshes.push({ id: isl.id, kind: 'island', worldPos: pos, item: isl });
+    });
+
+    (specials || []).forEach((reg) => {
+      const pos = latLngToVector3(reg.coordinates.lat, reg.coordinates.lng, radius + 0.02);
+      const isBermuda = reg.id === 'bermuda-triangle';
+      const colorHex = isBermuda ? 0x58a6c2 : 0x47b897;
+
+      if (isBermuda && reg.triangleVertices?.length === 3) {
+        const pts = reg.triangleVertices.map((v) => latLngToVector3(v.lat, v.lng, radius + 0.022));
+        pts.push(pts[0].clone());
+        const triLineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const triLineMat = new THREE.LineBasicMaterial({ color: 0x58a6c2, transparent: true, opacity: 0.9 });
+        specialExtraGeos.push(triLineGeo);
+        pinMaterials.push(triLineMat);
+        pinGroup.add(new THREE.Line(triLineGeo, triLineMat));
+      } else {
+        const basinGeo = new THREE.RingGeometry(0.08, 0.12, 28);
+        const basinMat = new THREE.MeshBasicMaterial({
+          color: 0x47b897,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.65
+        });
+        specialExtraGeos.push(basinGeo);
+        pinMaterials.push(basinMat);
+        const basinRing = new THREE.Mesh(basinGeo, basinMat);
+        basinRing.position.copy(pos.clone().multiplyScalar(1.004));
+        basinRing.lookAt(pos.clone().multiplyScalar(2));
+        pinGroup.add(basinRing);
+      }
+
+      const dotMat = new THREE.MeshBasicMaterial({ color: colorHex });
+      pinMaterials.push(dotMat);
+      const dot = new THREE.Mesh(pinGeo, dotMat);
+      dot.position.copy(pos);
+      dot.scale.setScalar(1.25);
+      pinGroup.add(dot);
+
+      pinMeshes.push({ id: reg.id, kind: 'special', worldPos: pos, item: reg });
     });
   };
 
-  rebuildPins(currentIslands);
+  rebuildPins(currentIslands, currentSpecials);
 
   let targetCamPos = null;
   let resumeAutoRotateTimer = null;
@@ -301,12 +344,13 @@ export function createGlobeScene({ container, islands, isLight, onMarkersUpdate 
       const w = container.clientWidth || width;
       const h = container.clientHeight || height;
       camDir.copy(camera.position).normalize();
-      const projected = pinMeshes.map(({ id, worldPos }) => {
+      const projected = pinMeshes.map(({ id, kind, worldPos }) => {
         const dot = worldPos.clone().normalize().dot(camDir);
         const visible = dot > 0.08;
         projVec.copy(worldPos).project(camera);
         return {
           id,
+          kind,
           x: (projVec.x * 0.5 + 0.5) * w,
           y: (-projVec.y * 0.5 + 0.5) * h,
           visible
@@ -319,9 +363,10 @@ export function createGlobeScene({ container, islands, isLight, onMarkersUpdate 
 
   return {
     focusIsland,
-    updateIslands(nextList) {
+    updateIslands(nextList, nextSpecials) {
       currentIslands = nextList;
-      rebuildPins(currentIslands);
+      if (nextSpecials) currentSpecials = nextSpecials;
+      rebuildPins(currentIslands, currentSpecials);
     },
     dispose() {
       cancelAnimationFrame(frameId);
@@ -339,6 +384,7 @@ export function createGlobeScene({ container, islands, isLight, onMarkersUpdate 
       starMat.dispose();
       pinGeo.dispose();
       ringGeo.dispose();
+      specialExtraGeos.forEach((g) => g.dispose());
       pinMaterials.forEach((m) => m.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
