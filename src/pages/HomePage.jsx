@@ -177,13 +177,13 @@ export default function HomePage({ navigate, onSelectSpecies }) {
             className="inline-flex items-center gap-1.5 text-sm font-medium cursor-pointer"
             style={{ color: 'var(--accent-primary)' }}
           >
-            <span>{t.sections.viewAll}</span>
+            <span>{t.sections.viewAll} ({islands.length})</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {islands.map((isl) => {
+          {islands.slice(0, 6).map((isl) => {
             const learned = (quizResults[isl.id] || 0) >= 60;
             const leadSpecies = isl.species?.[0];
             return (

@@ -27,10 +27,11 @@ export const TRANSLATIONS = {
       stopAutoTour: 'Avto-Turni to‘xtatish',
       viewIsland: 'Orolning 3D sahifasi',
       learnMore: 'Batafsil ma’lumot',
-      retryQuiz: 'Testni qayta topshirish'
+      retryQuiz: 'Testni qayta topshirish',
+      loadMore: 'Yana ko‘rsatish'
     },
     hero: {
-      badge: '1-BOSQICH · INTERAKTIV 3D ATLAS',
+      badge: '52/52 · INTERAKTIV 3D ATLAS',
       title: 'Sayyoramizning noyob orollari va tirik tabiatini 3D fazoda kashf eting',
       subtitle: 'Geografik relyef, vulqonlar, muzliklar va Qizil kitobga kirgan endemik turlarni real vaqtdagi 3D globus hamda orol dvigatelida o‘rganing.',
       stats: {
@@ -73,7 +74,10 @@ export const TRANSLATIONS = {
     oceans: {
       pacific: 'Tinch okeani',
       indian: 'Hind okeani',
-      atlantic: 'Atlantika / Arktika'
+      malay: 'Malay arxipelagi',
+      atlantic: 'Atlantika / Arktika',
+      caribbean: 'Karib dengizi',
+      mediterranean: 'O‘rta yer dengizi'
     },
     biomes: {
       tropical: 'Tropik o‘rmon',
@@ -340,10 +344,11 @@ export const TRANSLATIONS = {
       stopAutoTour: 'Stop Auto-Tour',
       viewIsland: 'Open Island 3D Page',
       learnMore: 'Learn more',
-      retryQuiz: 'Retake Quiz'
+      retryQuiz: 'Retake Quiz',
+      loadMore: 'Load more'
     },
     hero: {
-      badge: 'STAGE 1 · INTERACTIVE 3D ATLAS',
+      badge: '52/52 · INTERACTIVE 3D ATLAS',
       title: 'Explore Earth’s extraordinary islands and living ecosystems in 3D',
       subtitle: 'Study volcanic reliefs, coral atolls, ice caps, and Red List endemic species on a real-time 3D globe and procedural island engine.',
       stats: {
@@ -386,7 +391,10 @@ export const TRANSLATIONS = {
     oceans: {
       pacific: 'Pacific Ocean',
       indian: 'Indian Ocean',
-      atlantic: 'Atlantic / Arctic'
+      malay: 'Malay Archipelago',
+      atlantic: 'Atlantic / Arctic',
+      caribbean: 'Caribbean Sea',
+      mediterranean: 'Mediterranean Sea'
     },
     biomes: {
       tropical: 'Tropical Forest',
@@ -653,10 +661,11 @@ export const TRANSLATIONS = {
       stopAutoTour: 'Остановить Авто-Тур',
       viewIsland: '3D-страница острова',
       learnMore: 'Подробнее',
-      retryQuiz: 'Пройти тест снова'
+      retryQuiz: 'Пройти тест снова',
+      loadMore: 'Показать ещё'
     },
     hero: {
-      badge: 'ЭТАП 1 · ИНТЕРАКТИВНЫЙ 3D-АТЛАС',
+      badge: '52/52 · ИНТЕРАКТИВНЫЙ 3D-АТЛАС',
       title: 'Исследуйте уникальные острова Земли и живую природу в 3D',
       subtitle: 'Изучайте рельеф, вулканы, ледники и эндемичные виды Красной книги на интерактивном 3D-глобусе и процедурном движке островов.',
       stats: {
@@ -699,7 +708,10 @@ export const TRANSLATIONS = {
     oceans: {
       pacific: 'Тихий океан',
       indian: 'Индийский океан',
-      atlantic: 'Атлантика / Арктика'
+      malay: 'Малайский архипелаг',
+      atlantic: 'Атлантика / Арктика',
+      caribbean: 'Карибское море',
+      mediterranean: 'Средиземное море'
     },
     biomes: {
       tropical: 'Тропический лес',

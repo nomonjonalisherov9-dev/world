@@ -73,25 +73,25 @@ export default function GlobeView({ navigate }) {
                 onMouseEnter={() => setHoveredId(m.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => handleSelectMarker(item, m.kind)}
-                className="relative flex items-center justify-center w-7 h-7 rounded-full cursor-pointer focus:outline-none"
+                className="relative flex items-center justify-center w-5 h-5 rounded-full cursor-pointer focus:outline-none"
                 aria-label={tr(item.name)}
               >
                 {isSpecial ? (
                   <span
-                    className="w-3.5 h-3.5 rotate-45 border-2 transition-transform"
+                    className="w-3 h-3 rotate-45 border-2 transition-transform"
                     style={{
                       backgroundColor: item.id === 'bermuda-triangle' ? 'var(--accent-primary)' : 'var(--accent-bio)',
                       borderColor: '#FFFFFF',
-                      transform: `rotate(45deg) scale(${isHovered || isSelected ? 1.3 : 1})`
+                      transform: `rotate(45deg) scale(${isHovered || isSelected ? 1.35 : 1})`
                     }}
                   />
                 ) : (
                   <span
-                    className="w-3 h-3 rounded-full border-2 transition-transform"
+                    className="w-2 h-2 rounded-full border transition-transform"
                     style={{
                       backgroundColor: isSelected ? 'var(--accent-geo)' : 'var(--accent-bio)',
                       borderColor: '#FFFFFF',
-                      transform: isHovered || isSelected ? 'scale(1.35)' : 'scale(1)'
+                      transform: isHovered || isSelected ? 'scale(1.65)' : 'scale(1)'
                     }}
                   />
                 )}
