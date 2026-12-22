@@ -5,6 +5,7 @@ export const TRANSLATIONS = {
     nav: {
       home: 'Bosh sahifa',
       catalog: 'Orollar',
+      special: 'Maxsus hududlar',
       wildlife: 'Hayvonot dunyosi',
       compare: 'Solishtirish'
     },
@@ -237,6 +238,78 @@ export const TRANSLATIONS = {
       imported: 'Zaxira nusxa muvaffaqiyatli yuklandi',
       importError: 'JSON fayl formati noto‘g‘ri',
       compareAdded: 'Solishtirish sahifasiga qo‘shildi'
+    },
+    special: {
+      badge: 'MAXSUS MEGA-HUDUD',
+      oceanBadge: 'Okean hududi',
+      basinBadge: 'Daryo havzasi va o‘rmon',
+      open3DScene: '3D Sahnani ochish',
+      catalogBannerTitle: 'Maxsus mega-hududlar (50 ta oroldan alohida)',
+      catalogBannerDesc: 'Bermuda uchburchagi (okean hududi) va Amazonka (daryo havzasi) o‘zining alohida 3D sahnasi bilan o‘rganiladi.',
+      viewIn3D: '3D da ko‘rish',
+      controls: {
+        bathymetry: 'Suv osti kesmasi (X-Ray)',
+        calm: 'Tinch okean',
+        storm: 'Tropik bo‘ron',
+        sunny: 'Quyoshli kun',
+        rain: 'Tropik jala',
+        flood: 'Suv toshqini (Varzea)',
+        history: 'Tarix/Voqealar',
+        ecology: 'Ekologiya',
+        layersTitle: 'O‘rmonning 4 qatlami',
+        layerAll: 'Hammasi',
+        layerEmergent: 'Eng yuqori',
+        layerCanopy: 'Soyabon',
+        layerUnderstory: 'O‘rta qatlam',
+        layerFloor: 'O‘rmon tubi'
+      },
+      bermuda: {
+        tabs: {
+          geography: 'Geografiya va okean',
+          biology: 'Biologiya (Sargasso)',
+          myths: 'Miflar vs Ilmiy faktlar',
+          timeline: 'Voqealar xronologiyasi',
+          quiz: 'Bilimni tekshirish (10)'
+        },
+        passport: {
+          region: 'Hudud',
+          area: 'Taxminiy maydoni',
+          depth: 'Eng chuqur nuqta',
+          vertices: 'Uchta nuqta',
+          status: 'Rasmiy maqomi'
+        },
+        gulfStreamTitle: 'Golfstrim oqimi va ob-havo',
+        trenchTitle: 'Puerto-Riko cho‘kmasi va riflar',
+        trafficTitle: 'Dunyodagi eng gavjum yo‘nalish',
+        mythLabel: 'Afsona / Mif',
+        factLabel: 'Ilmiy tushuntirish',
+        scientificExplanation: 'Ilmiy tushuntirish'
+      },
+      amazon: {
+        tabs: {
+          geography: 'Geografiya va daryo',
+          layers: 'O‘rmonning 4 qatlami',
+          fauna: 'Hayvonot dunyosi',
+          flora: 'O‘simlik dunyosi',
+          ecology: 'Ekologiya va iqlim',
+          quiz: 'Bilimni tekshirish (12)'
+        },
+        passport: {
+          region: 'Mintaqa (9 davlat)',
+          area: 'Havza / O‘rmon maydoni',
+          length: 'Uzunligi va suv hajmi',
+          climate: 'Iqlimi',
+          marajo: 'Marajo oroli'
+        },
+        journeyTitle: 'And tog‘laridan Atlantikagacha va Marajo oroli',
+        meetingTitle: 'Manausda suvlar uchrashuvi',
+        floodTitle: 'Mavsumiy suv toshqini va “uchuvchi daryolar”',
+        sunlight: 'Quyosh nuri',
+        height: 'Balandlik',
+        layerWildlife: 'Asosiy hayvonlar',
+        extraFloraTitle: 'Boshqa muhim o‘simliklar'
+      },
+      adminSpecialLabel: 'Maxsus mega-hududlar (Bermuda & Amazonka)'
     }
   },
   en: {
@@ -245,6 +318,7 @@ export const TRANSLATIONS = {
     nav: {
       home: 'Home',
       catalog: 'Islands',
+      special: 'Mega-Regions',
       wildlife: 'Wildlife',
       compare: 'Compare'
     },
@@ -477,6 +551,78 @@ export const TRANSLATIONS = {
       imported: 'Backup imported successfully',
       importError: 'Invalid JSON backup format',
       compareAdded: 'Added to Compare view'
+    },
+    special: {
+      badge: 'SPECIAL MEGA-REGION',
+      oceanBadge: 'Ocean Region',
+      basinBadge: 'River Basin & Rainforest',
+      open3DScene: 'Open 3D Scene',
+      catalogBannerTitle: 'Special Mega-Regions (separate from the 50 islands)',
+      catalogBannerDesc: 'Explore the Bermuda Triangle (ocean region) and Amazon Basin (rainforest & river) in dedicated interactive 3D scenes.',
+      viewIn3D: 'View in 3D',
+      controls: {
+        bathymetry: 'Bathymetry X-Ray',
+        calm: 'Calm Ocean',
+        storm: 'Tropical Storm',
+        sunny: 'Sunny Day',
+        rain: 'Tropical Downpour',
+        flood: 'Flood Season (Várzea)',
+        history: 'History/Events',
+        ecology: 'Ecology',
+        layersTitle: '4 Forest Layers',
+        layerAll: 'All',
+        layerEmergent: 'Emergent',
+        layerCanopy: 'Canopy',
+        layerUnderstory: 'Understory',
+        layerFloor: 'Forest Floor'
+      },
+      bermuda: {
+        tabs: {
+          geography: 'Geography & Ocean',
+          biology: 'Biology (Sargasso Sea)',
+          myths: 'Myths vs Science',
+          timeline: 'Events Timeline',
+          quiz: 'Knowledge Quiz (10)'
+        },
+        passport: {
+          region: 'Region',
+          area: 'Estimated Area',
+          depth: 'Deepest Point',
+          vertices: 'Three Vertices',
+          status: 'Official Status'
+        },
+        gulfStreamTitle: 'Gulf Stream & Weather',
+        trenchTitle: 'Puerto Rico Trench & Reefs',
+        trafficTitle: 'Heaviest Shipping Corridor',
+        mythLabel: 'Popular Myth',
+        factLabel: 'Scientific Fact',
+        scientificExplanation: 'Scientific explanation'
+      },
+      amazon: {
+        tabs: {
+          geography: 'Geography & River',
+          layers: '4 Forest Layers',
+          fauna: 'Wildlife (Fauna)',
+          flora: 'Plant Life (Flora)',
+          ecology: 'Ecology & Climate',
+          quiz: 'Knowledge Quiz (12)'
+        },
+        passport: {
+          region: 'Region (9 nations)',
+          area: 'Basin / Forest Area',
+          length: 'Length & Discharge',
+          climate: 'Climate',
+          marajo: 'Marajó Island'
+        },
+        journeyTitle: 'Andes to Atlantic & Marajó Island',
+        meetingTitle: 'Meeting of Waters at Manaus',
+        floodTitle: 'Seasonal Floods & “Flying Rivers”',
+        sunlight: 'Sunlight',
+        height: 'Elevation',
+        layerWildlife: 'Key Wildlife',
+        extraFloraTitle: 'Notable Rainforest Plants'
+      },
+      adminSpecialLabel: 'Special Mega-Regions (Bermuda & Amazon)'
     }
   },
   ru: {
@@ -485,6 +631,7 @@ export const TRANSLATIONS = {
     nav: {
       home: 'Главная',
       catalog: 'Острова',
+      special: 'Мега-регионы',
       wildlife: 'Животный мир',
       compare: 'Сравнение'
     },
@@ -717,6 +864,78 @@ export const TRANSLATIONS = {
       imported: 'Резервная копия успешно загружена',
       importError: 'Некорректный формат JSON',
       compareAdded: 'Добавлено в сравнение'
+    },
+    special: {
+      badge: 'ОСОБЫЙ МЕГА-РЕГИОН',
+      oceanBadge: 'Океанический регион',
+      basinBadge: 'Речной бассейн и лес',
+      open3DScene: 'Открыть 3D-сцену',
+      catalogBannerTitle: 'Особые мега-регионы (отдельно от 50 островов)',
+      catalogBannerDesc: 'Бермудский треугольник (океан) и Амазонка (речной бассейн) представлены в собственных интерактивных 3D-сценах.',
+      viewIn3D: 'Показать в 3D',
+      controls: {
+        bathymetry: 'Подводный срез (X-Ray)',
+        calm: 'Спокойный океан',
+        storm: 'Тропический шторм',
+        sunny: 'Солнечный день',
+        rain: 'Тропический ливень',
+        flood: 'Сезон паводка (Варзеа)',
+        history: 'История/События',
+        ecology: 'Экология',
+        layersTitle: '4 яруса леса',
+        layerAll: 'Все',
+        layerEmergent: 'Верхний',
+        layerCanopy: 'Полог',
+        layerUnderstory: 'Подлесок',
+        layerFloor: 'Подстилка'
+      },
+      bermuda: {
+        tabs: {
+          geography: 'География и океан',
+          biology: 'Биология (Саргассово)',
+          myths: 'Мифы vs Наука',
+          timeline: 'Хронология событий',
+          quiz: 'Проверка знаний (10)'
+        },
+        passport: {
+          region: 'Регион',
+          area: 'Примерная площадь',
+          depth: 'Максимальная глубина',
+          vertices: 'Три вершины',
+          status: 'Официальный статус'
+        },
+        gulfStreamTitle: 'Гольфстрим и штормы',
+        trenchTitle: 'Жёлоб Пуэрто-Рико и рифы',
+        trafficTitle: 'Интенсивный трафик',
+        mythLabel: 'Миф / Легенда',
+        factLabel: 'Научный факт',
+        scientificExplanation: 'Научное объяснение'
+      },
+      amazon: {
+        tabs: {
+          geography: 'География и река',
+          layers: '4 яруса леса',
+          fauna: 'Животный мир (Фауна)',
+          flora: 'Растительный мир (Флора)',
+          ecology: 'Экология и климат',
+          quiz: 'Проверка знаний (12)'
+        },
+        passport: {
+          region: 'Регион (9 стран)',
+          area: 'Площадь бассейна / леса',
+          length: 'Длина и сток воды',
+          climate: 'Климат',
+          marajo: 'Остров Маражо'
+        },
+        journeyTitle: 'От Анд до Атлантики и остров Маражо',
+        meetingTitle: 'Слияние вод в Манаусе',
+        floodTitle: 'Сезонные паводки и «летучие реки»',
+        sunlight: 'Солнечный свет',
+        height: 'Высота',
+        layerWildlife: 'Ключевые животные',
+        extraFloraTitle: 'Другие важные растения'
+      },
+      adminSpecialLabel: 'Особые мега-регионы (Бермуды и Амазонка)'
     }
   }
 };
